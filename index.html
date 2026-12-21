@@ -565,8 +565,23 @@ async function searchDoctoralSubjects(){
   if(error)throw error;
   const results=Array.isArray(data?.results)?data.results:[];
   if(!results.length){if(status)status.textContent='Aucun résultat trouvé pour cette recherche. Essaie un autre intitulé ou une autre formulation.';return}
-  if(status)status.textContent=results.length+' résultat(s) trouvé(s). '+' Les documents et leur provenance doivent être vérifiés.';
-  results.forEach(item=>{
+  const isRelevantDoctoralSource=item=>{
+   const url=String(item.url||'');
+   let host='',path='';
+   try{const parsed=new URL(url);host=parsed.hostname.toLowerCase().replace(/^www\\./,'');path=parsed.pathname.toLowerCase()}catch(_){return false}
+   const titleDesc=(String(item.title||'')+' '+String(item.description||'')).toLowerCase();
+   const pressDomain=/(journal|newspaper|presse|actualite|news|tsa-algerie|algerie360|dzairdaily|observ algerie|maghrebemergent|elwatan|liberte-algerie|echoroukonline)/i.test(host);
+   if(pressDomain)return false;
+   const academicDomain=/(^|[.-])(univ|universite|university|faculty|faculte|usthb|esi|ensa|enp| labo|laboratory)([.-]|$)/i.test(host)
+    ||/\\.edu(?:\\.[a-z]{2})?$|\\.ac\\.[a-z]{2}$/.test(host);
+   const subjectTerms=/(sujet|sujets|epreuve|epreuves|annales|concours|examen|doctorat|doctoral)/i.test(titleDesc);
+   const directDocument=/\\.pdf(?:$|[?#])/i.test(url)||/\\.(docx?|pptx?)(?:$|[?#])/i.test(url);
+   return academicDomain||(directDocument&&subjectTerms);
+  };
+  const filteredResults=results.filter(isRelevantDoctoralSource);
+  if(!filteredResults.length){if(status)status.textContent='Aucun lien universitaire ou document de sujet pertinent trouvé. Essaie un autre intitulé de module.';return}
+  if(status)status.textContent=filteredResults.length+' lien(s) universitaire(s) ou document(s) de sujet trouvé(s). Les documents et leur provenance doivent être vérifiés.';
+  filteredResults.forEach(item=>{
    const card=document.createElement('div');card.className='panel doctoral-result-card';card.style.cssText='display:block;width:100%;position:relative;margin:10px 0;overflow:visible';
    const title=document.createElement('strong');title.textContent=item.title||'Document sans titre';
    const source=document.createElement('div');source.className='small muted';source.textContent=(item.source_type==='institutional'?'Source institutionnelle possible — à vérifier':'Source communautaire ou autre source — à vérifier')+' · '+(item.domain||'Domaine inconnu')+(item.year?' · '+item.year:'');
