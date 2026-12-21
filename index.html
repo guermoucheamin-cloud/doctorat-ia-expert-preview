@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173d75"><meta name="description" content="Préparation intelligente aux concours de doctorat en IA et recherche opérationnelle."><title>Préparation à l’accès au concours de doctorat 1.7.0</title>
+<style>
+:root{color-scheme:light;--blue:#173d75;--blue2:#2456a0;--ink:#172033;--muted:#687386;--line:#dce2eb;--bg:#f3f5f8;--green:#16834a;--red:#b83232}*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Arial,sans-serif;max-width:900px;margin:0 auto;padding:14px;background:var(--bg);color:var(--ink)}main{background:#fff;border-radius:20px;padding:clamp(16px,4vw,28px);box-shadow:0 5px 24px #0000000c}h1{font-size:1.6rem;margin:0}.title-line{display:flex;align-items:center;gap:9px}.dz-flag{position:relative;display:inline-flex;align-items:center;justify-content:center;width:32px;height:22px;flex:none;background:linear-gradient(to right,#006233 0 50%,#fff 50% 100%);border:1px solid #d5dbe3;border-radius:2px;transform-origin:50% 15%;animation:flag-float 2.2s ease-in-out infinite;filter:drop-shadow(0 2px 2px #0002);overflow:hidden}.dz-crescent{color:#d21034;font-size:19px;line-height:1;transform:translate(1px,-1px)}.dz-star{position:absolute;color:#d21034;font-size:9px;line-height:1;left:16px;top:7px}@keyframes flag-float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-4px) rotate(5deg)}}@media(prefers-reduced-motion:reduce){.dz-flag{animation:none}}h2{font-size:1.25rem}.muted{color:var(--muted)}.small{font-size:.86rem}.tag{display:inline-block;background:#e9eef7;color:#24436f;padding:4px 10px;border-radius:20px;font-size:.78rem}.hero{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:15px 0}.metric,.panel{background:#f6f8fb;border:1px solid var(--line);border-radius:13px;padding:13px}.metric strong{display:block;font-size:1.45rem}.metric span{font-size:.8rem;color:var(--muted)}label{display:block;font-weight:600;margin:12px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd3df;border-radius:10px;background:#fff;color:var(--ink);font:inherit}textarea{resize:vertical;min-height:110px}button{padding:12px 14px;border:1px solid #cbd3df;border-radius:10px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:var(--blue);border-color:var(--blue);color:white;font-weight:650}.secondary{background:#edf2f9;border-color:#d7e0ef;color:#1b3f75}.danger{color:var(--red)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1;min-width:150px}.hidden{display:none!important}.choice{display:block;width:100%;text-align:left;margin:9px 0;padding:14px;border:1px solid var(--line);border-radius:11px;background:#fff;line-height:1.45}.choice.selected{border:2px solid var(--blue2);background:#f0f5ff}.choice.correct{border-color:var(--green);background:#eaf7ef}.choice.wrong{border-color:var(--red);background:#fff0f0}.progress{height:8px;background:#e8edf4;border-radius:9px;overflow:hidden;margin:10px 0}.progress>div{height:100%;background:var(--blue2);width:0}.feedback{padding:14px;background:#f1f4f8;border-radius:11px;line-height:1.6;margin-top:12px}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.history{display:grid;gap:7px}.history article{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}footer{text-align:center;color:var(--muted);font-size:.78rem;margin:18px 0 4px}.pillrow{display:flex;gap:7px;flex-wrap:wrap}.pillrow span{background:#eef2f7;padding:5px 9px;border-radius:20px;font-size:.8rem}
+.language-switch{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}.lang-btn{padding:6px 10px;border-radius:8px;font-size:.8rem;min-width:38px}.lang-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}body[dir="rtl"] main{text-align:right}body[dir="rtl"] .hero,body[dir="rtl"] .topline{flex-direction:row-reverse}body[dir="rtl"] input,body[dir="rtl"] select{text-align:right}.designer-info{max-width:900px;margin:12px auto 22px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}.designer-info summary{list-style:none;cursor:pointer;padding:13px 16px;text-align:center;color:var(--blue);font-weight:700}.designer-info summary::-webkit-details-marker{display:none}.designer-info summary:after{content:"＋";float:right}.designer-info[open] summary:after{content:"−"}.designer-card{padding:4px 18px 17px;text-align:center;line-height:1.7}.designer-card strong{display:block;font-size:1.08rem;color:var(--ink);margin-bottom:4px} .idea-box{max-width:900px;margin:12px auto;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}.idea-box summary{list-style:none;cursor:pointer;padding:13px 16px;text-align:center;color:var(--blue);font-weight:700}.idea-box summary::-webkit-details-marker{display:none}.idea-form{padding:4px 16px 16px}.idea-form input{margin:4px 0}.idea-count{text-align:right;font-size:.78rem;color:var(--muted)}.idea-status{min-height:1.2em;margin:8px 0;font-size:.86rem;color:var(--muted)}.study-day{border:1px solid var(--line);border-radius:10px;padding:10px;margin:7px 0;background:#fff}.study-day strong{display:block;margin-bottom:4px}.study-day .small{line-height:1.5}.trend-bars{display:grid;gap:8px}.trend-row{display:grid;grid-template-columns:78px 1fr 42px;gap:8px;align-items:center}.trend-track{height:9px;background:#e8edf4;border-radius:8px;overflow:hidden}.trend-fill{height:100%;background:var(--blue2);border-radius:8px}
+
+/* Identité visuelle premium — version 1.7.0 */
+:root{--blue:#12366b;--blue2:#2459a6;--ink:#17243a;--muted:#65748b;--line:#dce5f0;--bg:#edf2f8;--green:#16834a;--red:#b83232;--accent:#11a6a0}
+body{max-width:1120px;padding:clamp(12px,2.5vw,28px);background:radial-gradient(ellipse at 8% 0%,#dce9f8 0,transparent 42%),linear-gradient(145deg,#f4f7fb,#eaf0f7);line-height:1.55}
+main{position:relative;overflow:hidden;border:1px solid #e0e8f2;border-radius:24px;padding:clamp(18px,4vw,38px);box-shadow:0 18px 55px #18365c14}
+main:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--blue),#3477bd,var(--accent))}
+h1{font-size:clamp(1.45rem,3vw,2rem);letter-spacing:-.035em;line-height:1.2;color:var(--blue)}
+h2{font-size:1.22rem;letter-spacing:-.015em;color:var(--blue);margin-top:24px}
+.hero{padding:10px 0 22px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.hero>div:first-child{min-width:min(100%,520px)}
+.hero .muted{max-width:700px;line-height:1.6}
+.panel,.metric{background:linear-gradient(160deg,#fff,#f8fafd);border:1px solid #e1e8f1;border-radius:16px;box-shadow:0 4px 16px #173d7509}
+.panel{padding:17px}
+.metric{padding:16px;transition:transform .18s ease,box-shadow .18s ease}
+.metric:hover{transform:translateY(-2px);box-shadow:0 9px 22px #173d7514}
+.metric strong{font-size:1.65rem;color:var(--blue);letter-spacing:-.035em}
+.metric span{font-size:.82rem}
+.tag{background:#eaf1fb;color:#244d83;border:1px solid #dce7f5;font-weight:650}
+button{border-color:#d4deeb;border-radius:11px;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 5px 13px #173d7517}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #75a7e766;outline-offset:2px}
+.primary{background:linear-gradient(135deg,#173f79,#2863ad);border-color:#1d4d8d;box-shadow:0 4px 10px #173d7520}
+.secondary{background:#edf3fb;border-color:#d9e4f2;color:#1b477f}
+input,select,textarea{border-color:#d4deeb;border-radius:11px;transition:border-color .15s ease,box-shadow .15s ease}
+input:focus,select:focus,textarea:focus{border-color:#6b98cf;box-shadow:0 0 0 3px #6b98cf1c;outline:none}
+.choice{border-radius:13px;transition:border-color .15s ease,background .15s ease,transform .15s ease}
+.choice:hover{border-color:#9db7d8;transform:translateY(-1px)}
+.progress{height:9px;background:#e8eef6}
+.progress>div,.trend-fill{background:linear-gradient(90deg,#2459a6,#13a6a0)}
+.feedback{border:1px solid #e0e8f2;background:#f4f7fb;border-radius:13px}
+.designer-info,.idea-box{border-color:#dfe7f1;border-radius:15px;box-shadow:0 4px 15px #173d7508}
+footer{padding:8px 12px;line-height:1.6}
+@media(max-width:600px){body{padding:8px}main{border-radius:18px;padding:16px}.hero{align-items:flex-start}.hero .language-switch{width:100%}.hero>.tag{margin-top:4px}.actions button{min-width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{padding:12px}.metric strong{font-size:1.4rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body><main>
+<header class="hero"><div><div class="title-line"><h1>Préparation à l’accès au concours de doctorat</h1><span class="dz-flag" role="img" aria-label="Drapeau de l’Algérie"><span class="dz-crescent">☾</span><span class="dz-star">★</span></span></div><p class="muted" style="margin:5px 0">Plateforme intelligente par IA de préparation à l’accès au concours de doctorat · Amine Guermouche · Python (GitHub) · JavaScript (plateforme Web)</p></div><div class="language-switch"><span id="languageLabel">Langue</span><button type="button" class="lang-btn active" data-lang="fr" onclick="setLanguage('fr')">FR</button><button type="button" class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">العربية</button><button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button></div><span class="tag">VERSION 1.7.0</span></header>
+
+<section id="home">
+<div class="panel" id="accountPanel">
+<div class="topline"><strong>Compte candidat et synchronisation</strong><span class="tag" id="authState">Mode local</span></div>
+<p class="small muted" id="authMessage">Utilisation libre disponible. Pour activer les comptes sécurisés et la synchronisation entre appareils, configure Supabase selon AUTH_SETUP.md.</p>
+<label for="authEmail">Adresse e-mail</label><input id="authEmail" type="email" autocomplete="username" placeholder="nom@exemple.com">
+<label for="authPassword">Mot de passe</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="8 caractères minimum"><div id="recoveryPanel" class="hidden"><label for="newPassword">Nouveau mot de passe</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="8 caractères minimum"><div class="actions"><button class="primary" type="button" onclick="updatePassword()">Enregistrer le nouveau mot de passe</button></div></div>
+<div class="actions"><button class="primary" id="signInBtn" onclick="signIn()">Se connecter</button><button class="secondary" id="signUpBtn" onclick="signUp()">Créer un compte</button><button type="button" id="resetPasswordBtn">Mot de passe oublié ?</button><button onclick="signOut()" id="signOutBtn" class="hidden">Se déconnecter</button></div>
+<div class="actions"><button onclick="syncProgress()" id="syncBtn" disabled>Synchroniser ma progression</button><button onclick="restoreProgress()" id="restoreBtn" disabled>Restaurer depuis le cloud</button><button onclick="loadAdminDashboard()" id="adminBtn" class="secondary hidden">Espace administrateur</button></div>
+<p class="small muted" id="syncStatus">Les résultats restent sur cet appareil tant que le cloud n’est pas configuré.</p>
+</div>
+<div class="panel" id="aiAssistantPanel" style="margin-top:12px">
+<div class="topline"><strong>Assistant IA de préparation — Gemini</strong><span class="tag" id="aiAssistantState">Connexion requise</span></div>
+<p class="small muted">Pose une question sur l’intelligence artificielle, la recherche opérationnelle, l’algorithmique ou les autres matières du concours. L’accès aux entraînements classiques reste disponible sans assistant IA.</p>
+<label for="aiPrompt">Ta question</label>
+<textarea id="aiPrompt" rows="4" maxlength="6000" placeholder="Ex. : Explique la méthode du simplexe avec un exemple."></textarea>
+<div class="actions"><button type="button" class="primary" id="askAiBtn" onclick="askAiAssistant()" disabled>Interroger l’assistant IA</button></div>
+<div id="aiAnswer" class="feedback hidden" aria-live="polite"></div>
+<p id="aiAssistantHelp" class="small muted">Connecte-toi à ton compte candidat pour utiliser l’assistant IA.</p>
+</div>
+<section class="panel" id="doctoralSearchPanel" style="margin-top:12px">
+<div class="topline"><strong>Bibliothèque nationale des sujets de doctorat</strong><span class="tag">Version 1.7.0</span></div>
+<p class="small muted">Recherche sur le Web de sujets publiés par les universités, enseignants, anciens candidats, forums et autres sources accessibles publiquement.</p>
+<div class="actions"><button type="button" class="primary" id="openDoctoralSearchBtn" onclick="toggleDoctoralSearch()">🎓 Sujet de Doctorat</button></div>
+<div id="doctoralSearchForm" class="hidden">
+<label for="doctoralTrack">Filière</label><select id="doctoralTrack"></select>
+<label for="doctoralModule">Module recherché</label><input id="doctoralModule" maxlength="120" placeholder="Ex. : Programmation linéaire, apprentissage automatique, bases de données…" autocomplete="off">
+<p class="small muted">La recherche interroge des sources en français et en arabe. Les résultats non officiels sont conservés et clairement signalés.</p>
+<div class="actions"><button type="button" class="primary" id="runDoctoralSearchBtn" onclick="searchDoctoralSubjects()">Rechercher les sujets sur Internet</button></div>
+<p id="doctoralSearchStatus" class="small muted" aria-live="polite"></p>
+<div id="doctoralSearchResults" class="history" style="margin-top:10px"></div>
+</div>
+</section>
+<div class="panel"><label for="candidate">Profil candidat</label><input id="candidate" maxlength="40" placeholder="Ton nom ou pseudonyme"><p class="small muted">Ton profil et tes résultats sont enregistrés localement dans ce navigateur. Si le compte cloud est configuré, tu peux aussi synchroniser manuellement ta progression.</p></div>
+<div class="grid"><div class="metric"><strong id="mSessions">0</strong><span>Examens terminés</span></div><div class="metric"><strong id="mAverage">—</strong><span>Réussite moyenne</span></div><div class="metric"><strong id="mAnswered">0</strong><span>Questions traitées</span></div><div class="metric"><strong id="mWeak">—</strong><span>Thème à renforcer</span></div></div>
+<h2>Préparer une session</h2>
+<label for="track">Parcours</label><select id="track"><option value="ia">Intelligence artificielle</option><option value="ro">Recherche opérationnelle</option><option value="communes">Socle scientifique commun</option><option value="maths_appliquees">Mathématiques appliquées</option><option value="algorithmique">Algorithmique et structures de données</option><option value="bases_donnees">Bases de données</option><option value="reseaux">Réseaux informatiques</option><option value="genie_logiciel">Génie logiciel</option><option value="systemes">Systèmes d’exploitation</option><option value="biologie">Biologie</option><option value="chimie">Chimie</option><option value="physique">Physique</option><option value="maths">Mathématiques</option><option value="electronique">Électronique</option><option value="all">Concours mixte — toutes les matières</option></select>
+<label for="mode">Mode de travail</label><select id="mode"><option value="training">Entraînement — correction après chaque réponse</option><option value="exam">Concours blanc — correction à la fin</option><option value="revision">Révision ciblée — questions précédemment ratées</option><option value="adaptive">Entraînement adaptatif — priorité aux thèmes faibles</option></select>
+<label for="count">Nombre de questions</label><select id="count"><option>10</option><option selected>20</option><option>30</option><option>40</option><option>60</option><option>80</option><option>100</option></select>
+<label for="minutes">Durée (minutes, 0 = sans chronomètre)</label><select id="minutes"><option value="0">Sans chronomètre</option><option value="20">20 minutes</option><option selected>30</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select>
+<div class="actions"><button class="primary" onclick="startSession()">Démarrer la session</button><button class="secondary" onclick="showDashboard()">Voir mon tableau de bord</button></div>
+<div class="panel" style="margin-top:14px"><div class="topline"><strong>Révisions recommandées</strong><span class="tag" id="mistakeCount">0 erreur</span></div><p class="small muted" id="revisionHint">Les réponses incorrectes alimenteront automatiquement cette liste.</p></div>
+<div class="panel" style="margin-top:12px"><strong>Progression par parcours</strong><div id="trackStats" class="history small muted" style="margin-top:8px">Aucune session enregistrée.</div></div><div class="panel" style="margin-top:12px"><strong>Maîtrise des thèmes et recommandations</strong><div id="topicMastery" class="history small muted" style="margin-top:8px">Les statistiques apparaîtront après tes premières réponses.</div></div>
+<div class="panel study-planner" style="margin-top:12px"><div class="topline"><strong id="studyPlanTitle">Programme de révision personnalisé</strong><span class="tag">7 jours</span></div><p id="studyPlanHelp" class="small muted">Un programme construit à partir de tes résultats, de tes erreurs et du parcours choisi.</p><label id="examDateLabel" for="examDate">Date prévue du concours (facultatif)</label><input id="examDate" type="date"><label id="studyHoursLabel" for="studyHours">Temps disponible par jour</label><select id="studyHours"><option value="1">1 heure</option><option value="1.5" selected>1 h 30</option><option value="2">2 heures</option><option value="3">3 heures</option><option value="4">4 heures</option></select><div class="actions"><button type="button" class="primary" id="generatePlanBtn" onclick="generateStudyPlan()">Générer mon programme</button></div><div id="studyPlanOutput" class="history small muted" style="margin-top:10px">Ton programme apparaîtra ici.</div></div>
+</section>
+<section id="quiz" class="hidden">
+<div class="topline"><span class="tag" id="quizTrack"></span><span class="tag" id="quizLevel">Niveau : intermédiaire</span><span class="tag" id="timer">Sans chronomètre</span></div>
+<p id="progressText" class="muted small"></p><div class="progress"><div id="progressBar"></div></div>
+<h2 id="question"></h2><div id="choices"></div><div id="feedback" class="feedback hidden"></div>
+<div class="actions"><button id="submit" class="primary" onclick="submitAnswer()" disabled>Valider ma réponse</button><button id="next" class="primary hidden" onclick="nextQuestion()">Question suivante</button></div>
+</section>
+<section id="result" class="hidden"><span class="tag">Bilan de session</span><h2 id="resultTitle">Résultat</h2><div class="grid"><div class="metric"><strong id="rScore">0/0</strong><span>Réponses correctes</span></div><div class="metric"><strong id="rPct">0%</strong><span>Réussite</span></div><div class="metric"><strong id="rLevel">Intermédiaire</strong><span>Niveau estimé</span></div></div><div class="panel"><strong>Diagnostic et conseils</strong><p id="diagnosis" class="small"></p><div id="topicReview" class="small"></div></div><div class="actions"><button class="primary" onclick="startSession()">Nouvelle session</button><button onclick="goHome()">Accueil</button></div></section>
+<section id="dashboard" class="hidden"><div class="topline"><h2>Tableau de bord candidat</h2><button onclick="goHome()">Retour</button></div><div id="dashboardContent"></div></section>
+<section id="admin" class="hidden"><div class="topline"><h2>Espace administrateur</h2><button onclick="goHome()">Retour à l’accueil</button></div><p class="small muted">Données issues des comptes candidats synchronisés. Les résultats affichés sont protégés par les règles d’accès Supabase.</p><div class="actions"><button type="button" class="primary" id="viewSuggestionsBtn" onclick="viewSuggestions()">Voir les suggestions</button></div><div id="suggestionsPanel" class="panel hidden"></div><div id="adminContent"><p class="muted">Chargement…</p></div><div class="actions"><button class="secondary" onclick="loadAdminDashboard()">Actualiser les données</button></div></section>
+</main><footer>Préparation à l’accès au concours de doctorat 1.7.0 · Espace candidat et administration sécurisée · Adaptation indicative · Progression locale à cet appareil</footer><details class="idea-box"><summary>Boîte à idées</summary><div class="idea-form"><p class="small muted">Partagez une suggestion pour améliorer la plateforme. Votre message sera visible uniquement par l’administrateur.</p><label for="ideaText">Votre suggestion (30 caractères maximum)</label><input id="ideaText" type="text" maxlength="30" placeholder="Votre idée…" oninput="updateIdeaCount()"><div id="ideaCount" class="idea-count">0/30</div><div class="actions"><button type="button" class="primary" onclick="sendIdea()">Envoyer la suggestion</button></div><p id="ideaStatus" class="idea-status" aria-live="polite"></p></div></details><details class="designer-info"><summary>Informations sur le concepteur</summary><div class="designer-card"><strong>Amine Guermouche</strong><br>Ingénieur en recherche opérationnelle<br>Titulaire d’un master en ingénierie des données et d’un DEA.</div></details>
+<script>
+const APP_VERSION='1.7.0';
+const files={ia:'data/questions_ia.json',ro:'data/questions_ro.json',communes:'data/questions_communes.json'};
+const disciplineLabels={maths_appliquees:'Mathématiques appliquées',algorithmique:'Algorithmique et structures de données',bases_donnees:'Bases de données',reseaux:'Réseaux informatiques',genie_logiciel:'Génie logiciel',systemes:'Systèmes d’exploitation',biologie:'Biologie',chimie:'Chimie',physique:'Physique',maths:'Mathématiques',electronique:'Électronique'};
+const labels={ia:'Intelligence artificielle',ro:'Recherche opérationnelle',communes:'Socle scientifique commun',...disciplineLabels,all:'Concours mixte — toutes les matières'};
+const STORE='doctorat-ia-expert-v060';
+// Les anciennes données sont conservées en sauvegarde, mais ne sont plus affichées automatiquement.
+let activeStorageKey=STORE+':guest';
+let state=loadState(),bank=[],session=[],idx=0,selected='',correct=0,answers=[],mode='training',track='ia',level=1,streak=0,timerId=null,secondsLeft=0,startedAt=null;
+
+const SUPABASE_URL='https://qrnxtotodxewqlfglxqb.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_rALn5ulKkxLwVxlbukF7pw_ZHm58fvb';
+let authClient=null,authSession=null,isAdmin=false;
+const SITE_REDIRECT_URL=window.location.origin+window.location.pathname;
+function cloudConfigured(){return Boolean(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase&&typeof window.supabase.createClient==='function')}
+let currentUiLanguage='fr',authMessageKey='free';
+const AUTH_MESSAGES={
+ fr:{free:'Accès libre disponible. Configurez Supabase avec AUTH_SETUP.md pour activer les comptes sécurisés et la synchronisation entre appareils.',connected:'Compte candidat actif. Votre progression peut être synchronisée sur vos appareils.',login:'Connectez-vous ou créez un compte candidat.',local:'Mode libre actif. Le service de compte nécessite le chargement de Supabase JS.',unavailable:'Service de compte indisponible : la bibliothèque Supabase ne s’est pas chargée. Vérifiez Internet puis actualisez la page.'},
+ en:{free:'Free access is available. Configure Supabase using AUTH_SETUP.md to enable secure accounts and cross-device synchronization.',connected:'Candidate account active. Your progress can be synchronized across your devices.',login:'Sign in or create a candidate account.',local:'Free mode is active. The account service requires the Supabase JS library to load.',unavailable:'Account service unavailable: the Supabase library did not load. Check your internet connection and refresh the page.'},
+ ar:{free:'الاستخدام المجاني متاح. قم بإعداد Supabase وفق ملف AUTH_SETUP.md لتفعيل الحسابات الآمنة والمزامنة بين الأجهزة.',connected:'حساب المترشح نشط. يمكن مزامنة تقدمك بين أجهزتك.',login:'سجّل الدخول أو أنشئ حساب مترشح.',local:'الوضع الحر نشط. تتطلب خدمة الحساب تحميل مكتبة Supabase JS.',unavailable:'خدمة الحساب غير متاحة: تعذّر تحميل مكتبة Supabase. تحقق من اتصال الإنترنت ثم حدّث الصفحة.'}
+};
+function renderAuthMessage(){const el=document.getElementById('authMessage');if(el)el.textContent=(AUTH_MESSAGES[currentUiLanguage]||AUTH_MESSAGES.fr)[authMessageKey]||AUTH_MESSAGES.fr[authMessageKey]}
+function authStatus(message){document.getElementById('syncStatus').textContent=message}
+function setAuthUI(user){
+ switchProfileStorage(user);
+ const connected=!!user;
+ const aiButton=document.getElementById('askAiBtn');
+ const aiState=document.getElementById('aiAssistantState');
+ const aiHelp=document.getElementById('aiAssistantHelp');
+ if(aiButton)aiButton.disabled=!connected;
+ if(aiState)aiState.textContent=connected?'Compte connecté':'Connexion requise';
+ if(aiHelp)aiHelp.textContent=connected?'Assistant disponible. Évite de saisir des informations personnelles ou confidentielles.':'Connecte-toi à ton compte candidat pour utiliser l’assistant IA. Les QCM restent accessibles sans connexion.';
+ isAdmin=false;
+ const adminBtn=document.getElementById('adminBtn');if(adminBtn)adminBtn.classList.add('hidden');
+ const ideaBox=document.querySelector('.idea-box');if(ideaBox)ideaBox.classList.toggle('hidden',connected);
+ if(connected&&authClient)refreshAdminAccess(user);
+ document.getElementById('authState').textContent=connected?'Connecté : '+(user.email||'candidat'):(cloudConfigured()?'Non connecté':'Mode local');
+ ['signInBtn','signUpBtn'].forEach(id=>document.getElementById(id).classList.toggle('hidden',connected));
+ document.getElementById('signOutBtn').classList.toggle('hidden',!connected);
+ document.getElementById('syncBtn').disabled=!connected;
+ document.getElementById('restoreBtn').disabled=!connected;
+ authMessageKey=connected?'connected':(cloudConfigured()?'login':'local');renderAuthMessage();
+}
+function showAuthUrlFeedback(){
+ const params=new URLSearchParams(window.location.search);
+ const hash=new URLSearchParams(window.location.hash.replace(/^#/,''));
+ const error=params.get('error_description')||hash.get('error_description')||params.get('error')||hash.get('error');
+ if(error){authStatus('Retour Supabase : '+decodeURIComponent(error.replace(/\+/g,' ')));return}
+ if(hash.get('type')==='recovery'){document.getElementById('recoveryPanel').classList.remove('hidden');authStatus('Lien de récupération reconnu. Saisissez votre nouveau mot de passe ci-dessous.');return}
+ if(hash.has('access_token')||params.has('code'))authStatus('Lien de confirmation reçu. Vérification de votre session en cours…');
+}
+async function initAuth(){
+ showAuthUrlFeedback();
+ try{
+  if(!cloudConfigured()){
+   setAuthUI(null);
+   authMessageKey='unavailable';renderAuthMessage();
+   return;
+  }
+  authClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+   auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,flowType:'implicit'}
+  });
+  const {data,error}=await authClient.auth.getSession();
+  if(error)throw error;
+  authSession=data.session;
+  setAuthUI(authSession?.user);
+  if(authSession?.user){
+   authStatus('Session active : '+(authSession.user.email||'compte candidat')+'. Vous pouvez synchroniser votre progression.');
+   if(window.location.hash.includes('access_token')||window.location.search.includes('code=')){
+    window.history.replaceState({},document.title,SITE_REDIRECT_URL);
+    authStatus('Adresse e-mail confirmée et session ouverte. Votre compte candidat est prêt.');
+   }
+  }
+  authClient.auth.onAuthStateChange((event,session)=>{
+   authSession=session;
+   setAuthUI(session?.user);
+   if(event==='SIGNED_IN')authStatus('Connexion réussie. Votre compte candidat est actif.');
+   if(event==='SIGNED_OUT')authStatus('Déconnexion effectuée. Vos résultats locaux sont conservés.');
+   if(event==='PASSWORD_RECOVERY'){document.getElementById('recoveryPanel').classList.remove('hidden');authStatus('Lien de récupération validé. Saisissez votre nouveau mot de passe ci-dessous.');}
+  });
+ }catch(e){
+  authClient=null;setAuthUI(null);
+  document.getElementById('authMessage').textContent='Initialisation du compte impossible : '+(e.message||'erreur inconnue');
+  authStatus('Vérifiez la connexion et les paramètres URL de redirection Supabase.');
+ }
+}
+async function refreshAdminAccess(user){
+ const btn=document.getElementById('adminBtn');
+ if(!btn||!user||!authClient)return;
+ try{
+  const {data,error}=await authClient.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
+  if(error)throw error;
+  isAdmin=!!data;btn.classList.toggle('hidden',!isAdmin);
+  const ideaBox=document.querySelector('.idea-box');if(ideaBox)ideaBox.classList.toggle('hidden',isAdmin);
+ }catch(e){isAdmin=false;btn.classList.add('hidden');const ideaBox=document.querySelector('.idea-box');if(ideaBox)ideaBox.classList.remove('hidden');console.warn('Vérification du rôle administrateur :',e.message)}
+}
+function updateIdeaCount(){const el=document.getElementById('ideaText'),count=document.getElementById('ideaCount');if(el&&count)count.textContent=el.value.length+'/30'}
+async function sendIdea(){
+ if(isAdmin){const status=document.getElementById('ideaStatus');if(status)status.textContent='L’administrateur consulte les suggestions dans son espace dédié.';return}
+ const input=document.getElementById('ideaText'),status=document.getElementById('ideaStatus');
+ const suggestion=(input?.value||'').trim();
+ if(!suggestion){status.textContent='Saisissez une suggestion avant l’envoi.';return}
+ if(suggestion.length>30){status.textContent='La suggestion doit contenir 30 caractères maximum.';return}
+ if(!authClient){status.textContent='Service indisponible. Vérifiez votre connexion puis actualisez la page.';return}
+ const button=document.querySelector('.idea-form button');
+ if(button)button.disabled=true;
+ status.textContent='Envoi en cours…';
+ try{
+  const {error}=await authClient.from('suggestion_box').insert({suggestion});
+  if(error)throw error;
+  input.value='';updateIdeaCount();status.textContent='Merci ! Votre suggestion a été transmise à l’administrateur.';
+ }catch(e){status.textContent='Envoi impossible : '+(e.message||'vérifiez la configuration Supabase.')}
+ finally{if(button)button.disabled=false}
+}
+function viewSuggestions(){const panel=document.getElementById('suggestionsPanel');if(!panel)return;panel.classList.toggle('hidden');const btn=document.getElementById('viewSuggestionsBtn');if(btn)btn.textContent=panel.classList.contains('hidden')?'Voir les suggestions':'Masquer les suggestions';}
+async function loadAdminDashboard(){
+ if(!authClient||!authSession){authStatus('Connectez-vous avec le compte administrateur.');return}
+ try{
+  const {data:role,error:roleError}=await authClient.from('admin_users').select('user_id').eq('user_id',authSession.user.id).maybeSingle();
+  if(roleError)throw roleError;
+  if(!role){isAdmin=false;document.getElementById('adminBtn').classList.add('hidden');throw new Error('Ce compte ne possède pas le rôle administrateur.');}
+  isAdmin=true;
+  const {data,error}=await authClient.from('candidate_progress').select('user_id,payload,updated_at').order('updated_at',{ascending:false}).limit(500);
+  if(error)throw error;
+  const rows=data||[];
+  let ideasHtml='<h3>Suggestions des candidats</h3><p class="small muted">Consultation réservée à l’administrateur. Vous ne pouvez pas déposer de suggestion depuis ce compte.</p>';
+  try{
+   const {data:ideas,error:ideasError}=await authClient.from('suggestion_box').select('id,suggestion,created_at').order('created_at',{ascending:false}).limit(200);
+   if(ideasError)throw ideasError;
+   const ideaCount=ideas?ideas.length:0;
+   ideasHtml+='<div class="metric" style="margin:8px 0"><strong>'+ideaCount+'</strong><span>Suggestions reçues</span></div>';
+   ideasHtml+=(ideaCount)?ideas.map(i=>'<article class="panel" style="margin:7px 0"><strong>'+escapeHtml(i.suggestion)+'</strong><p class="small muted">'+new Date(i.created_at).toLocaleString('fr-FR')+'</p></article>').join(''):'<p class="small muted">Aucune suggestion reçue pour le moment.</p>';
+  }catch(ideaError){ideasHtml+='<p class="small muted">Boîte à idées indisponible : '+escapeHtml(ideaError.message||'vérifiez la configuration Supabase')+'</p>';}
+
+  const sessions=rows.reduce((n,r)=>n+((r.payload&&Array.isArray(r.payload.history))?r.payload.history.length:0),0);
+  const candidates=rows.length;
+  const scores=rows.flatMap(r=>(r.payload&&Array.isArray(r.payload.history)?r.payload.history:[]).filter(s=>Number(s.total)>0));
+  const right=scores.reduce((n,s)=>n+(Number(s.score)||0),0),total=scores.reduce((n,s)=>n+(Number(s.total)||0),0);
+  const topicTotals={};rows.forEach(r=>Object.values((r.payload&&r.payload.topicStats)||{}).forEach(v=>{if(!v||!Number(v.attempts))return;const key=(v.track||'')+'::'+(v.topic||'Autre');topicTotals[key]??={track:v.track||'',topic:v.topic||'Autre',attempts:0,correct:0};topicTotals[key].attempts+=Number(v.attempts)||0;topicTotals[key].correct+=Number(v.correct)||0;}));
+  const weakest=Object.values(topicTotals).sort((a,b)=>(a.correct/a.attempts)-(b.correct/b.attempts)).slice(0,5);
+  const weakHtml=weakest.length?'<h3>Thèmes à renforcer dans l’ensemble des profils synchronisés</h3>'+weakest.map(v=>'<article class="panel" style="margin:7px 0"><strong>'+escapeHtml(v.topic)+'</strong><p class="small muted">'+escapeHtml(labels[v.track]||v.track)+' · '+Math.round(100*v.correct/v.attempts)+'% ('+v.correct+'/'+v.attempts+')</p></article>').join(''):'<p class="small muted">Les diagnostics par thème apparaîtront après synchronisation des premières sessions.</p>';
+  const content=document.getElementById('adminContent');
+  const suggestionsPanel=document.getElementById('suggestionsPanel');if(suggestionsPanel){suggestionsPanel.innerHTML=ideasHtml;suggestionsPanel.classList.add('hidden');const viewBtn=document.getElementById('viewSuggestionsBtn');if(viewBtn)viewBtn.textContent='Voir les suggestions';}
+  content.innerHTML='<div class="grid"><div class="metric"><strong>'+candidates+'</strong><span>Comptes avec progression synchronisée</span></div><div class="metric"><strong>'+sessions+'</strong><span>Examens enregistrés</span></div><div class="metric"><strong>'+(total?Math.round(right/total*100)+'%':'—')+'</strong><span>Réussite globale pondérée</span></div></div>'+weakHtml+'<h3>Comptes candidats</h3>'+(rows.length?rows.map(r=>{const p=r.payload||{},h=Array.isArray(p.history)?p.history:[],n=h.reduce((a,s)=>a+(Number(s.total)||0),0),c=h.reduce((a,s)=>a+(Number(s.score)||0),0);return '<article class="panel" style="margin:8px 0"><strong>'+escapeHtml(p.candidate||'Candidat sans nom')+'</strong><p class="small">Identifiant : '+escapeHtml(r.user_id)+'</p><p class="small">Examens : '+h.length+' · Questions : '+n+' · Réussite : '+(n?Math.round(c/n*100)+'%':'—')+'</p><p class="small muted">Dernière synchronisation : '+new Date(r.updated_at).toLocaleString('fr-FR')+'</p></article>'}).join(''):'<p class="muted">Aucune progression synchronisée pour le moment.</p>')+'<p class="small muted">Affichage limité aux 500 dernières progressions synchronisées. Les comptes qui ne se sont jamais synchronisés ne figurent pas dans cette liste.</p>';
+  show('admin');authStatus('Espace administrateur chargé.');
+ }catch(e){authStatus('Accès administrateur impossible : '+e.message);if(!isAdmin)show('home')}
+}
+async function signUp(){
+ if(!authClient){authStatus('Service de compte non initialisé. Actualisez la page puis réessayez.');return}
+ const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;
+ if(!email||password.length<8){authStatus('Saisissez une adresse e-mail valide et un mot de passe d’au moins 8 caractères.');return}
+ const btn=document.getElementById('signUpBtn');btn.disabled=true;authStatus('Création du compte en cours…');
+ try{
+  const displayName=(document.getElementById('candidate').value||email.split('@')[0]).trim().slice(0,40);
+  const {data,error}=await authClient.auth.signUp({email,password,options:{emailRedirectTo:SITE_REDIRECT_URL,data:{display_name:displayName}}});
+  if(error)throw error;
+  if(data.session){
+   authSession=data.session;setAuthUI(data.user);
+   authStatus('Compte créé et connecté. Vous pouvez synchroniser votre progression.');
+  }else{
+   authStatus('Compte créé. Ouvrez le message de confirmation envoyé à '+email+'. Après validation, vous serez redirigé vers cette application ; revenez ensuite ici pour vous connecter si nécessaire.');
+  }
+ }catch(e){authStatus('Création impossible : '+(e.message||'erreur inconnue'))}
+ finally{btn.disabled=false}
+}
+async function askAiAssistant(){
+ const input=document.getElementById('aiPrompt');
+ const answer=document.getElementById('aiAnswer');
+ const help=document.getElementById('aiAssistantHelp');
+ const button=document.getElementById('askAiBtn');
+ const prompt=(input?.value||'').trim();
+ if(!authClient||!authSession){
+  if(help)help.textContent='Connecte-toi à ton compte candidat avant d’interroger Gemini.';
+  return;
+ }
+ if(!prompt){
+  if(help)help.textContent='Écris une question avant de lancer la demande.';
+  return;
+ }
+ if(prompt.length>6000){
+  if(help)help.textContent='La question ne doit pas dépasser 6 000 caractères.';
+  return;
+ }
+ if(button)button.disabled=true;
+ if(answer){answer.classList.remove('hidden');answer.textContent='Gemini prépare une réponse…';}
+ if(help)help.textContent='Demande en cours. Merci de patienter.';
+ try{
+  const {data,error}=await authClient.functions.invoke('ai-assistant',{body:{prompt}});
+  if(error)throw error;
+  const generatedText=data?.text||data?.answer;
+  if(typeof generatedText!=='string'||!generatedText.trim())throw new Error(data?.error||'Réponse vide du service IA.');
+  if(answer)answer.textContent=generatedText;
+  if(help)help.textContent='Réponse générée par Gemini. Vérifie les notions importantes avec tes cours et références.';
+ }catch(e){
+  if(answer)answer.textContent='Le service IA est momentanément indisponible.';
+  if(help)help.textContent='Échec de la demande : '+(e.message||'erreur inconnue')+'. Réessaie plus tard.';
+ }finally{
+  if(button)button.disabled=!authSession;
+ }
+}
+async function signIn(){
+ if(!authClient){authStatus('Service de compte non initialisé. Actualisez la page puis réessayez.');return}
+ const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;
+ if(!email||!password){authStatus('Saisissez votre adresse e-mail et votre mot de passe.');return}
+ const btn=document.getElementById('signInBtn');btn.disabled=true;authStatus('Connexion en cours…');
+ try{
+  const {data,error}=await authClient.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  authSession=data.session;setAuthUI(data.user);
+  authStatus('Connexion réussie. Votre compte candidat est actif ; synchronisez ou restaurez vos résultats.');
+ }catch(e){authStatus('Connexion impossible : '+(e.message||'erreur inconnue'))}
+ finally{btn.disabled=false}
+}
+async function resetPassword(){
+ const email=document.getElementById('authEmail').value.trim();
+ const button=document.querySelector('button[onclick="resetPassword()"]');
+ if(!email){authStatus('Saisissez d’abord guermoucheamin@gmail.com dans le champ Adresse e-mail.');document.getElementById('authEmail').focus();return}
+ if(!authClient){authStatus('Le service de compte n’est pas prêt. Vérifiez Internet, puis actualisez la page.');return}
+ if(button){button.disabled=true;button.textContent='Envoi en cours…'}
+ authStatus('Demande de réinitialisation en cours pour '+email+'…');
+ try{
+  const {error}=await authClient.auth.resetPasswordForEmail(email,{redirectTo:SITE_REDIRECT_URL});
+  if(error)throw error;
+  authStatus('Demande envoyée à Supabase pour '+email+'. Vérifiez votre boîte de réception et les courriers indésirables.');
+ }catch(e){authStatus('Échec de la réinitialisation : '+(e.message||'erreur inconnue'))}
+ finally{if(button){button.disabled=false;button.textContent='Mot de passe oublié ?'}}
+}
+async function updatePassword(){
+ if(!authClient){authStatus('Service de compte non initialisé.');return}
+ const password=document.getElementById('newPassword').value;
+ if(password.length<8){authStatus('Le nouveau mot de passe doit contenir au moins 8 caractères.');return}
+ try{
+  const {error}=await authClient.auth.updateUser({password});
+  if(error)throw error;
+  document.getElementById('recoveryPanel').classList.add('hidden');
+  document.getElementById('newPassword').value='';
+  authStatus('Mot de passe modifié avec succès. Vous pouvez utiliser votre compte candidat.');
+ }catch(e){authStatus('Modification du mot de passe impossible : '+e.message)}
+}
+async function signOut(){
+ if(!authClient)return;
+ const {error}=await authClient.auth.signOut();
+ if(error){authStatus('Déconnexion impossible : '+error.message);return}
+ authSession=null;setAuthUI(null);authStatus('Déconnexion effectuée. Vos résultats locaux restent disponibles.');
+}
+async function syncProgress(){
+ if(!authClient||!authSession){authStatus('Connectez-vous avant de synchroniser.');return}
+ const payload={candidate:state.candidate,history:state.history,mistakes:state.mistakes,seen:state.seen,topicStats:state.topicStats||{},studyPlan:state.studyPlan||null};
+ authStatus('Synchronisation sécurisée en cours…');
+ try{
+  const {error}=await authClient.from('candidate_progress').upsert({user_id:authSession.user.id,payload,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+  if(error)throw error;
+  authStatus('Progression synchronisée dans le compte '+(authSession.user.email||'candidat')+'.');
+ }catch(e){authStatus('Synchronisation impossible : '+e.message+'. Vérifiez que supabase/schema.sql a été exécuté et que les politiques RLS sont actives.')}
+}
+async function restoreProgress(){
+ if(!authClient||!authSession){authStatus('Connectez-vous avant de restaurer.');return}
+ try{
+  const {data,error}=await authClient.from('candidate_progress').select('payload,updated_at').eq('user_id',authSession.user.id).maybeSingle();
+  if(error)throw error;
+  if(!data){authStatus('Aucune sauvegarde cloud trouvée pour ce compte.');return}
+  if(!confirm('Remplacer la progression locale par la sauvegarde cloud du '+new Date(data.updated_at).toLocaleString('fr-FR')+' ?'))return;
+  state={...emptyState(),...(data.payload||{}),topicStats:{...((data.payload||{}).topicStats||{})}};saveState();
+  document.getElementById('candidate').value=state.candidate||'';
+  stats();authStatus('Progression restaurée depuis le cloud.');
+ }catch(e){authStatus('Restauration impossible : '+e.message+'. Vérifiez la table candidate_progress et les politiques RLS.')}
+}
+
+function emptyState(){return {candidate:'',history:[],mistakes:[],seen:{},topicStats:{},studyPlan:null}}
+function storageKeyFor(user){return user?STORE+':user:'+user.id:STORE+':guest'}
+function switchProfileStorage(user){
+ const nextKey=storageKeyFor(user);
+ if(nextKey===activeStorageKey)return;
+ saveState();
+ activeStorageKey=nextKey;
+ state=loadState();
+ const candidate=document.getElementById('candidate');
+ if(candidate)candidate.value=state.candidate||'';
+ stats();
+}
+function loadState(){try{const saved=JSON.parse(localStorage.getItem(activeStorageKey))||{};return {...emptyState(),...saved,topicStats:{...(saved.topicStats||{})}}}catch(e){return emptyState()}}
+function saveState(){try{localStorage.setItem(activeStorageKey,JSON.stringify(state))}catch(e){alert("Stockage indisponible : les résultats ne peuvent pas être sauvegardés.")}}
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function key(q){return norm(q.prompt)}
+function levelName(n){return ['Débutant','Intermédiaire','Avancé','Doctoral'][Math.max(0,Math.min(3,n-1))]}
+function difficultyRank(s){const x=norm(s);if(x.includes('doctoral')||x.includes('expert'))return 4;if(x.includes('avance'))return 3;if(x.includes('debut'))return 1;return 2}
+function show(id){['home','quiz','result','dashboard','admin'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
+function renderTopicMastery(){const box=document.getElementById('topicMastery');if(!box)return;const rows=Object.values(state.topicStats||{}).filter(v=>v&&v.attempts>0).sort((a,b)=>(a.correct/a.attempts)-(b.correct/b.attempts));const copy={fr:{empty:'Les statistiques apparaîtront après tes premières réponses.',note:'Le mode adaptatif donne davantage de priorité aux thèmes les moins maîtrisés. Les thèmes peu évalués restent également proposés.'},en:{empty:'Your topic statistics will appear after your first answers.',note:'Adaptive practice gives more priority to less mastered topics while keeping less-tested topics in rotation.'},ar:{empty:'ستظهر إحصائيات المحاور بعد إجاباتك الأولى.',note:'يعطي التدريب التكيفي أولوية أكبر للمحاور الأقل إتقاناً مع مواصلة طرح المحاور التي لم تُختبر كثيراً.'}}[currentUiLanguage]||{empty:'Les statistiques apparaîtront après tes premières réponses.',note:'Le mode adaptatif donne davantage de priorité aux thèmes les moins maîtrisés.'};if(!rows.length){box.textContent=copy.empty;return}box.innerHTML=rows.slice(0,8).map(v=>{const pct=Math.round(100*v.correct/v.attempts);return '<article><span>'+escapeHtml(v.topic)+' · '+escapeHtml(labels[v.track]||v.track)+'</span><strong>'+pct+'% · '+v.correct+'/'+v.attempts+'</strong></article>'}).join('')+'<p class="small muted">'+copy.note+'</p>';}
+function stats(){const h=state.history;const total=h.reduce((a,x)=>a+x.total,0),right=h.reduce((a,x)=>a+x.score,0);document.getElementById('mSessions').textContent=h.length;document.getElementById('mAverage').textContent=total?Math.round(100*right/total)+'%':'—';document.getElementById('mAnswered').textContent=total;const topics={};h.forEach(s=>(s.topics||[]).forEach(t=>{topics[t.name]??={n:0,c:0};topics[t.name].n+=t.n;topics[t.name].c+=t.c}));const weak=Object.entries(topics).filter(([,v])=>v.n).sort((a,b)=>a[1].c/a[1].n-b[1].c/b[1].n)[0];document.getElementById('mWeak').textContent=weak?weak[0]:'—';document.getElementById('mistakeCount').textContent=state.mistakes.length+' erreur(s)';document.getElementById('revisionHint').textContent=state.mistakes.length?'Une session de révision ciblera tes questions ratées.':'Les réponses incorrectes alimenteront automatiquement cette liste.';document.getElementById('trackStats').innerHTML=Object.keys(labels).filter(t=>t!=='all').map(t=>{const a=h.filter(x=>x.track===t),n=a.reduce((s,x)=>s+x.total,0),c=a.reduce((s,x)=>s+x.score,0);return '<article><span>'+labels[t]+'</span><strong>'+(n?Math.round(c/n*100)+'% · '+a.length+' session(s)':'—')+'</strong></article>'}).join('');renderTopicMastery();renderStudyPlan();}
+async function loadBank(t){
+ const baseTracks=t==='all'?['ia','ro','communes']:(['ia','ro','communes'].includes(t)?[t]:[]);
+ const all=[];
+ for(const k of baseTracks){const r=await fetch(files[k]+'?v=130');if(!r.ok)throw Error('Chargement '+k+' impossible');const d=await r.json();all.push(...(d.questions||[]).map(q=>({...q,_track:k})));}
+ if(t==='all'||disciplineLabels[t]){
+  const r=await fetch('data/questions_disciplines.json?v=130');if(!r.ok)throw Error('Chargement des nouvelles disciplines impossible');
+  const d=await r.json();all.push(...(d.questions||[]).filter(q=>t==='all'||q.track===t).map(q=>({...q,_track:q.track})));
+ }
+ 
+// Contrôle structurel avant publication dans le moteur de quiz.
+ const seenIds=new Set();
+ const valid=all.filter(q=>{
+  const ok=q&&typeof q.id==="string"&&typeof q.prompt==="string"&&q.prompt.trim()&&
+   q.choices&&["A","B","C","D"].every(k=>typeof q.choices[k]==="string"&&q.choices[k].trim())&&
+   ["A","B","C","D"].includes(q.answer)&&typeof q.explanation==="string"&&q.explanation.trim();
+  if(!ok||seenIds.has(q.id))return false;
+  seenIds.add(q.id);return true;
+ });
+ return valid;
+}
+function selectQuestions(source,count){
+ const unique=new Map();
+ source.forEach(q=>{const k=key(q);if(!unique.has(k))unique.set(k,[]);unique.get(k).push(q)});
+ const topicKey=q=>{let t=norm(q.topic||'Autre');t=t.replace(/files d attente m m 1/g,'files d attente');return (q._track||q.track||'')+'::'+t};
+ const byTopic=new Map();
+ [...unique.values()].forEach(group=>{const q=shuffle(group)[0],t=topicKey(q);if(!byTopic.has(t))byTopic.set(t,[]);byTopic.get(t).push(q)});
+ byTopic.forEach(list=>{const target=level;list.sort((a,b)=>Math.abs(difficultyRank(a.difficulty)-target)-Math.abs(difficultyRank(b.difficulty)-target));});
+ const selected=[],topicCounts=new Map(),remaining=[...byTopic.entries()].map(([topic,questions])=>({topic,questions:shuffle(questions)}));
+ const priority=g=>{if(mode!=='adaptive')return 0.52;const q=g.questions[0],k=(q._track||q.track||'')+'::'+norm(q.topic||'Autre'),v=(state.topicStats||{})[k];if(!v||!v.attempts)return 0.52;return (v.correct+1)/(v.attempts+2)};
+ const chooseGroup=eligible=>{const ranked=[...eligible].sort((a,b)=>priority(a)-priority(b));const pool=ranked.slice(0,Math.max(1,Math.ceil(ranked.length*.3)));return pool[Math.floor(Math.random()*pool.length)]};
+ // Premier passage : une question par thème avant toute répétition thématique.
+ while(selected.length<Math.min(count,[...unique.keys()].length)){
+  const eligible=remaining.filter(g=>g.questions.length&&((topicCounts.get(g.topic)||0)===0));
+  if(!eligible.length)break;
+  const group=chooseGroup(eligible);
+  const q=group.questions.shift();selected.push(q);topicCounts.set(group.topic,1);
+ }
+ // Deuxième passage : au maximum deux questions par thème dans un même quiz.
+ while(selected.length<Math.min(count,[...unique.keys()].length)){
+  const eligible=remaining.filter(g=>g.questions.length&&(topicCounts.get(g.topic)||0)<2);
+  if(!eligible.length)break;
+  const group=chooseGroup(eligible);
+  const q=group.questions.shift();selected.push(q);topicCounts.set(group.topic,(topicCounts.get(group.topic)||0)+1);
+ }
+ return shuffle(selected);
+}
+async function startSession(){clearInterval(timerId);track=document.getElementById('track').value;mode=document.getElementById('mode').value;const count=Number(document.getElementById('count').value);state.candidate=document.getElementById('candidate').value.trim();saveState();try{bank=await loadBank(track);if(mode==='revision'){const ids=new Set(state.mistakes.map(m=>m.id));bank=bank.filter(q=>ids.has(q.id));if(!bank.length){alert('Aucune erreur à réviser pour le moment. Fais d’abord un examen.');return}}session=selectQuestions(bank,count);if(!session.length)throw Error('Aucune question disponible');session=session.map(q=>{const opts=shuffle(Object.entries(q.choices));const choices={};let answer='';opts.forEach(([k,v],i)=>{const nk='ABCD'[i];choices[nk]=v;if(k===q.answer)answer=nk});return {...q,choices,answer}});idx=0;correct=0;answers=[];level=estimateLevel(track);streak=0;startedAt=new Date().toISOString();secondsLeft=Number(document.getElementById('minutes').value)*60;document.getElementById('quizTrack').textContent=labels[track]+' · '+(mode==='exam'?'Concours blanc':mode==='revision'?'Révision':mode==='adaptive'?'Entraînement adaptatif':'Entraînement');if(secondsLeft>0){updateTimer();timerId=setInterval(()=>{secondsLeft--;updateTimer();if(secondsLeft<=0){clearInterval(timerId);finishSession(true)}},1000)}else document.getElementById('timer').textContent='Sans chronomètre';show('quiz');renderQuestion()}catch(e){console.error(e);alert('Impossible de charger les questions : '+e.message)}}
+function estimateLevel(t){const h=state.history.filter(x=>x.track===t);if(!h.length)return 2;const recent=h.slice(-5),p=recent.reduce((a,x)=>a+x.score,0)/Math.max(1,recent.reduce((a,x)=>a+x.total,0));return p>=.85?4:p>=.7?3:p<.4?1:2}
+function updateTimer(){const m=Math.floor(secondsLeft/60),s=secondsLeft%60;document.getElementById('timer').textContent='Temps : '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function renderQuestion(){selected='';const q=session[idx];document.getElementById('quizLevel').textContent='Niveau adaptatif : '+levelName(level);document.getElementById('progressText').textContent='Question '+(idx+1)+' / '+session.length+' · Score '+correct;document.getElementById('progressBar').style.width=(idx/session.length*100)+'%';document.getElementById('question').textContent=q.prompt;const c=document.getElementById('choices');c.innerHTML='';Object.entries(q.choices).forEach(([k,v])=>{const b=document.createElement('button');b.className='choice';b.textContent=k+'. '+v;b.onclick=()=>{if(answers[idx])return;selected=k;document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');document.getElementById('submit').disabled=false};c.appendChild(b)});document.getElementById('feedback').classList.add('hidden');document.getElementById('next').classList.add('hidden');document.getElementById('submit').classList.remove('hidden');document.getElementById('submit').textContent=mode==='exam'?'Enregistrer ma réponse':'Valider ma réponse';document.getElementById('submit').disabled=true}
+function submitAnswer(){if(!selected||answers[idx])return;const q=session[idx],ok=selected===q.answer;answers[idx]={choice:selected,correct:ok};const topicId=(q._track||q.track||'')+'::'+norm(q.topic||'Autre');state.topicStats??={};state.topicStats[topicId]??={track:q._track||q.track||'all',topic:q.topic||'Autre',attempts:0,correct:0,lastAt:null};state.topicStats[topicId].attempts++;if(ok)state.topicStats[topicId].correct++;state.topicStats[topicId].lastAt=new Date().toISOString();if(ok){correct++;state.mistakes=state.mistakes.filter(m=>m.id!==q.id);streak++;if(streak>=3){level=Math.min(4,level+1);streak=0}}else{streak=0;level=Math.max(1,level-1);if(!state.mistakes.some(m=>m.id===q.id))state.mistakes.push({id:q.id,track:q._track,prompt:q.prompt,topic:q.topic,explanation:q.explanation})}saveState();const bs=[...document.querySelectorAll('.choice')];bs.forEach(b=>{b.disabled=true;if(mode!=='exam'){const k=b.textContent.slice(0,1);if(k===q.answer)b.classList.add('correct');else if(k===selected)b.classList.add('wrong')}});if(mode==='training'||mode==='revision'||mode==='adaptive'){const f=document.getElementById('feedback');f.textContent=(ok?'Bonne réponse. ':'Réponse incorrecte. La bonne réponse est '+q.answer+'. ')+(q.explanation||'');f.classList.remove('hidden')}document.getElementById('submit').classList.add('hidden');document.getElementById('next').classList.remove('hidden');document.getElementById('next').textContent=idx===session.length-1?'Terminer et voir le bilan':'Question suivante';document.getElementById('progressText').textContent='Question '+(idx+1)+' / '+session.length+' · Score '+correct}
+function nextQuestion(){if(!answers[idx])return;if(idx<session.length-1){idx++;renderQuestion()}else finishSession(false)}
+function finishSession(timeout){clearInterval(timerId);const pct=Math.round(correct/session.length*100),topics={};session.forEach((q,i)=>{const t=q.topic||'Autre';topics[t]??={n:0,c:0};topics[t].n++;if(answers[i]?.correct)topics[t].c++});const topicRows=Object.entries(topics).map(([name,v])=>({name,n:v.n,c:v.c}));state.history.push({track,mode,date:new Date().toISOString(),score:correct,total:session.length,topics:topicRows,timeout});if(state.history.length>300)state.history=state.history.slice(-300);state.candidate=document.getElementById('candidate').value.trim();saveState();document.getElementById('resultTitle').textContent=timeout?'Temps écoulé — bilan de session':'Session terminée';document.getElementById('rScore').textContent=correct+'/'+session.length;document.getElementById('rPct').textContent=pct+'%';document.getElementById('rLevel').textContent=levelName(level);document.getElementById('diagnosis').textContent=(pct>=85?'Très bonne maîtrise. Passe progressivement aux questions de niveau doctoral.':pct>=65?'Bon résultat. Consolide les thèmes les moins réussis.':pct>=40?'Des acquis sont présents, mais plusieurs notions demandent une révision ciblée.':'Reprends les fondamentaux et utilise le mode Révision ciblée.')+(timeout?' Le temps imparti est écoulé.':'');document.getElementById('topicReview').innerHTML=topicRows.sort((a,b)=>a.c/a.n-b.c/b.n).map(t=>'<p>'+t.name+' : <strong>'+t.c+'/'+t.n+'</strong></p>').join('')+(mode==='exam'?'<h3>Correction de l’épreuve</h3>'+session.map((q,i)=>'<div class="panel" style="margin:8px 0"><strong>'+(i+1)+'. '+escapeHtml(q.prompt)+'</strong><p class="small">Ta réponse : '+(answers[i]?.choice||'Sans réponse')+' · Bonne réponse : '+q.answer+'</p><p class="small">'+escapeHtml(q.explanation||'')+'</p></div>').join(''):'');document.getElementById('progressBar').style.width='100%';show('result');stats()}
+function showDashboard(){const h=[...state.history].reverse(),recent=state.history.slice(-7),best=h.reduce((m,x)=>Math.max(m,x.total?Math.round(100*x.score/x.total):0),0),avg5=state.history.slice(-5),avg=avg5.length?Math.round(100*avg5.reduce((a,x)=>a+x.score,0)/avg5.reduce((a,x)=>a+x.total,0)) : 0;const trend=recent.length?'<div class="trend-bars">'+recent.map((x,i)=>{const pct=x.total?Math.round(100*x.score/x.total):0;return '<div class="trend-row"><span>Session '+(i+1)+'</span><div class="trend-track"><div class="trend-fill" style="width:'+pct+'%"></div></div><strong>'+pct+'%</strong></div>'}).join('')+'</div>':'<p class="muted">Les résultats apparaîtront après tes premières sessions.</p>';const plan=state.studyPlan?'<p class="small">Programme de 7 jours enregistré · '+(state.studyPlan.examDate?'Concours : '+escapeHtml(state.studyPlan.examDate):'Sans date cible')+'</p>':'<p class="small muted">Aucun programme de révision enregistré. Tu peux en créer un depuis l’accueil.</p>';document.getElementById('dashboardContent').innerHTML='<p class="muted small">Profil : '+escapeHtml(state.candidate||'Candidat')+'</p><div class="grid"><div class="metric"><strong>'+h.length+'</strong><span>Sessions terminées</span></div><div class="metric"><strong>'+state.mistakes.length+'</strong><span>Questions à revoir</span></div><div class="metric"><strong>'+best+'%</strong><span>Meilleur résultat</span></div><div class="metric"><strong>'+(avg5.length?avg+'%':'—')+'</strong><span>Moyenne des 5 dernières</span></div></div><div class="panel"><h3>Évolution des 7 dernières sessions</h3>'+trend+'</div><div class="panel" style="margin-top:10px"><h3>Programme personnalisé</h3>'+plan+'<button class="secondary" type="button" onclick="goHome()">Accéder au programme</button></div><h3>Historique récent</h3>'+(h.length?h.slice(0,20).map(x=>'<article class="panel" style="margin:7px 0"><strong>'+escapeHtml(labels[x.track]||x.track||'Parcours')+'</strong><br><span class="small muted">'+new Date(x.date).toLocaleString('fr-FR')+' · '+escapeHtml(x.mode||'')+'</span><br>'+x.score+'/'+x.total+' ('+Math.round(100*x.score/x.total)+'%)</article>').join(''):'<p class="muted">Aucune session enregistrée.</p>')+'<div class="actions"><button class="secondary" onclick="exportResults()">Exporter mes résultats (JSON)</button><button class="danger" onclick="clearProgress()">Effacer mes données locales</button></div>';show('dashboard')}
+function exportResults(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='doctorat-ia-expert-progression.json';a.click();URL.revokeObjectURL(url)}
+function clearProgress(){if(!confirm('Effacer le profil, les résultats, les erreurs et le programme enregistrés pour ce profil sur cet appareil ? Cette action ne supprime pas la sauvegarde cloud.'))return;localStorage.removeItem(activeStorageKey);state=emptyState();document.getElementById('candidate').value='';stats();goHome()}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+
+const PLAN_TEXT={
+ fr:{title:"Programme de révision personnalisé",help:"Un programme construit à partir de tes résultats, de tes erreurs et du parcours choisi.",date:"Date prévue du concours (facultatif)",hours:"Temps disponible par jour",generate:"Générer mon programme",empty:"Choisis ton temps quotidien puis génère ton programme.",header:"Programme de 7 jours",deadline:"Jours avant le concours",day:"Jour",minutes:"minutes",review:"Revoir les erreurs et les notions fragiles",mock:"Concours blanc court, correction et bilan",lesson:"Revoir le cours et les définitions essentielles",practice:"Faire des QCM puis corriger chaque erreur",focus:"Thème prioritaire",segments:"Répartition conseillée : 30 % cours · 50 % exercices · 20 % correction.",saved:"Programme enregistré localement. Synchronise ton compte pour le retrouver sur un autre appareil."},
+ en:{title:"Personalized study plan",help:"A plan built from your results, mistakes and selected subject.",date:"Expected exam date (optional)",hours:"Available study time per day",generate:"Generate my plan",empty:"Choose your daily study time, then generate your plan.",header:"7-day study plan",deadline:"Days until the exam",day:"Day",minutes:"minutes",review:"Review mistakes and weak concepts",mock:"Short mock exam, correction and review",lesson:"Review the course and key definitions",practice:"Answer MCQs and review every mistake",focus:"Priority topic",segments:"Suggested split: 30% theory · 50% exercises · 20% correction.",saved:"Plan saved on this device. Sync your account to access it on another device."},
+ ar:{title:"برنامج مراجعة شخصي",help:"برنامج يعتمد على نتائجك وأخطائك والمسار الذي اخترته.",date:"التاريخ المتوقع للمسابقة (اختياري)",hours:"وقت المراجعة المتاح يومياً",generate:"إنشاء برنامجي",empty:"اختر وقت المراجعة اليومي ثم أنشئ البرنامج.",header:"برنامج مراجعة لمدة 7 أيام",deadline:"الأيام المتبقية للمسابقة",day:"اليوم",minutes:"دقيقة",review:"مراجعة الأخطاء والمفاهيم الضعيفة",mock:"اختبار تجريبي قصير مع التصحيح والتقييم",lesson:"مراجعة الدرس والتعاريف الأساسية",practice:"حل أسئلة اختيار متعدد وتصحيح الأخطاء",focus:"المحور ذو الأولوية",segments:"التوزيع المقترح: 30٪ درس · 50٪ تمارين · 20٪ تصحيح.",saved:"تم حفظ البرنامج على هذا الجهاز. قم بمزامنة الحساب لاستعماله على جهاز آخر."}
+};
+function renderStudyPlan(){
+ const box=document.getElementById('studyPlanOutput');if(!box)return;
+ const t=PLAN_TEXT[currentUiLanguage]||PLAN_TEXT.fr,plan=state.studyPlan;
+ if(!plan){box.textContent=t.empty;return}
+ const remaining=plan.examDate?Math.ceil((new Date(plan.examDate+'T12:00:00').getTime()-Date.now())/86400000):null;const dateInput=document.getElementById('examDate'),hoursInput=document.getElementById('studyHours');if(dateInput)dateInput.value=plan.examDate||'';if(hoursInput)hoursInput.value=String(plan.hoursPerDay||1.5);
+ box.innerHTML='<h3>'+t.header+'</h3>'+(remaining!==null?'<p class="small muted">'+t.deadline+' : '+Math.max(0,remaining)+'</p>':'')+plan.days.map((d,i)=>'<article class="study-day"><strong>'+t.day+' '+(i+1)+' — '+escapeHtml(d.topic)+'</strong><div>'+escapeHtml(d.task)+'</div><div class="small muted">'+d.minutes+' '+t.minutes+' · '+t.segments+'</div></article>').join('')+'<p class="small muted">'+t.saved+'</p>';
+}
+function generateStudyPlan(){
+ const t=PLAN_TEXT[currentUiLanguage]||PLAN_TEXT.fr,date=document.getElementById('examDate').value,hours=Number(document.getElementById('studyHours').value)||1.5;
+ if(date&&new Date(date+'T23:59:59').getTime()<Date.now()){alert(currentUiLanguage==='ar'?'يرجى اختيار تاريخ مستقبلي.':currentUiLanguage==='en'?'Choose a future exam date.':'Choisis une date de concours future.');return}
+ const track=document.getElementById('track').value;
+ const observed=Object.values(state.topicStats||{}).filter(v=>v&&v.attempts>0&&(track==='all'||v.track===track)).sort((a,b)=>(a.correct/a.attempts)-(b.correct/b.attempts));
+ const defaults={
+  ia:['Apprentissage supervisé','Réseaux de neurones et Deep Learning','Validation et généralisation','Clustering et réduction de dimension','Transformers, LLM et RAG','Évaluation des modèles','Optimisation et régularisation'],
+  ro:['Programmation linéaire et simplexe','Dualité et complémentarité','Optimisation combinatoire','Graphes et plus courts chemins','Programmation dynamique','Ordonnancement','Optimisation robuste et stochastique'],
+  communes:['Complexité algorithmique','Classes P, NP et réductions','Algèbre linéaire','Probabilités et statistiques','Structures de données','Optimisation numérique','Méthodes de preuve'],
+  all:['Intelligence artificielle','Recherche opérationnelle','Complexité algorithmique','Probabilités et statistiques','Optimisation','Bases de données','Algorithmique'],
+  maths_appliquees:['Algèbre numérique','Probabilités','Analyse numérique','Optimisation continue','Équations différentielles','Statistiques','Calcul matriciel'],
+  algorithmique:['Complexité','Graphes','Programmation dynamique','Structures de données','Récursivité','Algorithmes gloutons','Réductions polynomiales'],
+  bases_donnees:['Modèle relationnel','Normalisation','Transactions ACID','Index et optimisation SQL','Concurrence','Entrepôts de données','NoSQL'],
+  reseaux:['Modèle OSI et TCP/IP','Routage','Contrôle de congestion','Sécurité réseau','DNS et DHCP','Réseaux sans fil','Qualité de service'],
+  genie_logiciel:['Conception UML','Patrons de conception','Tests logiciels','Architecture logicielle','Gestion de projet','Qualité et dette technique','Intégration continue'],
+  systemes:['Processus et threads','Ordonnancement','Mémoire virtuelle','Synchronisation','Systèmes de fichiers','Interblocages','Virtualisation'],
+  biologie:['Biologie moléculaire','Génétique','Bioinformatique','Protéines','Expression génique','Phylogénie','Statistiques biologiques'],
+  chimie:['Thermodynamique','Cinétique chimique','Équilibres','Liaisons chimiques','Spectroscopie','Électrochimie','Chimie organique'],
+  physique:['Mécanique','Électromagnétisme','Thermodynamique','Optique','Physique quantique','Ondes','Méthodes numériques'],
+  maths:['Algèbre linéaire','Analyse','Probabilités','Statistiques','Optimisation','Équations différentielles','Topologie'],
+  electronique:['Circuits analogiques','Électronique numérique','Semi-conducteurs','Signaux et systèmes','Automatique','Convertisseurs','Traitement du signal']
+ };
+ const selected=observed.slice(0,7).map(v=>({topic:(labels[v.track]||v.track)+' · '+v.topic,accuracy:v.correct/v.attempts}));
+ const fallback=defaults[track]||defaults.all;
+ for(const topic of fallback){if(selected.length>=7)break;if(!selected.some(x=>x.topic.endsWith(topic)))selected.push({topic,accuracy:null})}
+ const minutes=Math.round(hours*60),mistakes=state.mistakes.length;
+ const days=Array.from({length:7},(_,i)=>{
+  if(i===0&&mistakes)return {topic:"Révision ciblée",task:t.review+" ("+mistakes+" question(s) à revoir).",minutes};
+  if(i===6)return {topic:"Évaluation finale",task:t.mock,minutes};
+  const item=selected[i]||selected[i%selected.length];
+  return {topic:item.topic,task:(i===1?t.lesson:t.practice),minutes};
+ });
+ state.studyPlan={createdAt:new Date().toISOString(),examDate:date||null,hoursPerDay:hours,track,days};
+ saveState();renderStudyPlan();
+}
+
+const UI_LANGS = {
+fr:{language:"Langue",account:"Compte candidat et synchronisation",email:"Adresse e-mail",password:"Mot de passe",candidate:"Profil candidat",prepare:"Préparer une session",track:"Parcours",mode:"Mode de travail",count:"Nombre de questions",duration:"Durée (minutes, 0 = sans chronomètre)",training:"Entraînement — correction après chaque réponse",exam:"Concours blanc — correction à la fin",revision:"Révision ciblée — questions précédemment ratées",adaptive:"Entraînement adaptatif — priorité aux thèmes faibles",signIn:"Se connecter",signUp:"Créer un compte",forgot:"Mot de passe oublié ?",signOut:"Se déconnecter",sync:"Synchroniser ma progression",restore:"Restaurer depuis le cloud",admin:"Espace administrateur",start:"Démarrer la session",dashboard:"Voir mon tableau de bord",sessions:"Examens terminés",average:"Réussite moyenne",answered:"Questions traitées",weak:"Thème à renforcer",recommended:"Révisions recommandées",progress:"Progression par parcours",submit:"Valider ma réponse",save:"Enregistrer ma réponse",next:"Question suivante",home:"Accueil",back:"Retour",export:"Exporter mes résultats (JSON)",clear:"Effacer mes données locales",noTimer:"Sans chronomètre",mastery:"Maîtrise des thèmes et recommandations"},
+en:{language:"Language",account:"Candidate account & sync",email:"Email address",password:"Password",candidate:"Candidate profile",prepare:"Prepare a session",track:"Subject",mode:"Practice mode",count:"Number of questions",duration:"Duration (minutes, 0 = no timer)",training:"Practice — feedback after each answer",exam:"Mock exam — feedback at the end",revision:"Targeted review — previously missed questions",adaptive:"Adaptive practice — weakest topics first",signIn:"Sign in",signUp:"Create account",forgot:"Forgot password?",signOut:"Sign out",sync:"Sync my progress",restore:"Restore from cloud",admin:"Admin area",start:"Start session",dashboard:"View my dashboard",sessions:"Exams completed",average:"Average score",answered:"Questions answered",weak:"Topic to improve",recommended:"Recommended revision",progress:"Progress by subject",submit:"Submit answer",save:"Save my answer",next:"Next question",home:"Home",back:"Back",export:"Export my results (JSON)",clear:"Clear my local data",noTimer:"No timer",mastery:"Topic mastery and recommendations"},
+ar:{language:"اللغة",account:"حساب المترشح والمزامنة",email:"البريد الإلكتروني",password:"كلمة المرور",candidate:"ملف المترشح",prepare:"إعداد اختبار",track:"المسار",mode:"طريقة التدريب",count:"عدد الأسئلة",duration:"المدة بالدقائق (0 = دون مؤقت)",training:"تدريب — تصحيح بعد كل إجابة",exam:"اختبار تجريبي — التصحيح في النهاية",revision:"مراجعة مركزة — الأسئلة السابقة الخاطئة",adaptive:"تدريب تكيفي — أولوية للمحاور الضعيفة",signIn:"تسجيل الدخول",signUp:"إنشاء حساب",forgot:"نسيت كلمة المرور؟",signOut:"تسجيل الخروج",sync:"مزامنة تقدمي",restore:"استعادة من السحابة",admin:"فضاء الإدارة",start:"بدء الاختبار",dashboard:"عرض لوحة التحكم",sessions:"الاختبارات المكتملة",average:"معدل النجاح",answered:"الأسئلة المجاب عنها",weak:"المحور الذي يحتاج إلى تحسين",recommended:"مراجعات مقترحة",progress:"التقدم حسب المسار",submit:"تأكيد الإجابة",save:"حفظ إجابتي",next:"السؤال التالي",home:"الرئيسية",back:"رجوع",export:"تصدير نتائجي (JSON)",clear:"مسح بياناتي المحلية",noTimer:"دون مؤقت",mastery:"إتقان المحاور والتوصيات"}
+};
+function setLanguage(lang){
+ const t=UI_LANGS[lang]; if(!t)return;
+ currentUiLanguage=lang;
+ document.documentElement.lang=lang; document.body.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+ const set=(sel,key)=>{const el=document.querySelector(sel);if(el&&t[key])el.textContent=t[key]};
+ set("#languageLabel","language");set("#accountPanel .topline strong","account");
+ set('label[for="authEmail"]',"email");set('label[for="authPassword"]',"password");set('label[for="candidate"]',"candidate");
+ set("#home h2","prepare");set('label[for="track"]',"track");set('label[for="mode"]',"mode");set('label[for="count"]',"count");set('label[for="minutes"]',"duration");
+ set("#home .metric:nth-child(1) span","sessions");set("#home .metric:nth-child(2) span","average");set("#home .metric:nth-child(3) span","answered");set("#home .metric:nth-child(4) span","weak");
+ set("#home .panel[style*='margin-top:14px'] strong","recommended");set("#home .panel[style*='margin-top:12px'] strong","progress");
+ const ids={signInBtn:"signIn",signUpBtn:"signUp",signOutBtn:"signOut",syncBtn:"sync",restoreBtn:"restore",adminBtn:"admin",submit:"submit",next:"next"};
+ Object.keys(ids).forEach(id=>{const el=document.getElementById(id);if(el&&t[ids[id]])el.textContent=t[ids[id]]});
+ const forgot=document.querySelector("#accountPanel button[onclick='resetPassword()']");if(forgot)forgot.textContent=t.forgot;
+ const start=document.querySelector("#home button[onclick='startSession()']");if(start)start.textContent=t.start;
+ const dash=document.querySelector("#home button[onclick='showDashboard()']");if(dash)dash.textContent=t.dashboard;
+ const opts=document.querySelectorAll("#mode option");[t.training,t.exam,t.revision,t.adaptive].forEach((v,i)=>{if(opts[i]&&v)opts[i].textContent=v});
+ const noTimer=document.querySelector('#minutes option[value="0"]');if(noTimer)noTimer.textContent=t.noTimer;
+ const exportBtn=document.querySelector("#dashboardContent button.secondary");if(exportBtn)exportBtn.textContent=t.export;
+ const clearBtn=document.querySelector("#dashboardContent button.danger");if(clearBtn)clearBtn.textContent=t.clear;
+
+ const trackNames={
+ en:["Artificial intelligence","Operations research","Common scientific foundation","Applied mathematics","Algorithms and data structures","Databases","Computer networks","Software engineering","Operating systems","Biology","Chemistry","Physics","Mathematics","Electronics","Mixed exam — all subjects"],
+ ar:["الذكاء الاصطناعي","بحوث العمليات","القاعدة العلمية المشتركة","الرياضيات التطبيقية","الخوارزميات وهياكل البيانات","قواعد البيانات","الشبكات المعلوماتية","هندسة البرمجيات","أنظمة التشغيل","علم الأحياء","الكيمياء","الفيزياء","الرياضيات","الإلكترونيات","اختبار شامل — جميع المواد"]
+ };
+ if(lang!=="fr")document.querySelectorAll("#track option").forEach((o,i)=>{if(trackNames[lang][i])o.textContent=trackNames[lang][i]});
+ renderAuthMessage();
+ const masteryBox=document.getElementById('topicMastery');if(masteryBox&&masteryBox.previousElementSibling)masteryBox.previousElementSibling.textContent=t.mastery||'Maîtrise des thèmes et recommandations';renderTopicMastery();
+ const candidateHelp=document.querySelector("#home .panel:nth-of-type(2) .small");
+ if(candidateHelp&&lang!=="fr")candidateHelp.textContent=lang==="ar"?"يتم حفظ ملفك ونتائجك محلياً في هذا المتصفح. عند إعداد الحساب السحابي يمكنك مزامنة تقدمك يدوياً.":"Your profile and results are saved locally in this browser. If cloud access is configured, you can also sync your progress manually.";
+ const subtitle=document.querySelector(".title-line + p");
+ if(subtitle&&lang!=="fr")subtitle.textContent=lang==="ar"?"منصة ذكية للتحضير لمسابقة الدكتوراه · أمين قرموش":"Intelligent doctoral exam preparation platform · Amine Guermouche";
+ const resultsTitle=document.querySelector("#result h2");
+ if(resultsTitle)resultsTitle.textContent=lang==="ar"?"ملخص الاختبار":lang==="en"?"Session summary":"Résultat";
+ const dashboardTitle=document.querySelector("#dashboard h2");
+ if(dashboardTitle)dashboardTitle.textContent=lang==="ar"?"لوحة تحكم المترشح":lang==="en"?"Candidate dashboard":"Tableau de bord candidat";
+ const pt=PLAN_TEXT[lang]||PLAN_TEXT.fr;document.getElementById('studyPlanTitle').textContent=pt.title;document.getElementById('studyPlanHelp').textContent=pt.help;document.getElementById('examDateLabel').textContent=pt.date;document.getElementById('studyHoursLabel').textContent=pt.hours;document.getElementById('generatePlanBtn').textContent=pt.generate;renderStudyPlan();
+ window.currentUiLanguage=lang;
+}
+
+
+function toggleDoctoralSearch(){
+ const form=document.getElementById('doctoralSearchForm');
+ if(!form)return;
+ form.classList.toggle('hidden');
+ if(!form.classList.contains('hidden')){
+  const source=document.getElementById('track'),target=document.getElementById('doctoralTrack');
+  if(source&&target&&!target.dataset.ready){
+   target.innerHTML='';
+   Array.from(source.options).filter(o=>o.value!=='all').forEach(o=>target.add(new Option(o.textContent,o.value)));
+   target.dataset.ready='1';
+  }
+ }
+}
+async function searchDoctoralSubjects(){
+ const trackEl=document.getElementById('doctoralTrack'),moduleEl=document.getElementById('doctoralModule');
+ const status=document.getElementById('doctoralSearchStatus'),resultsBox=document.getElementById('doctoralSearchResults'),button=document.getElementById('runDoctoralSearchBtn');
+ const track=trackEl?.value||'',module=(moduleEl?.value||'').trim();
+ if(!authSession){if(status)status.textContent='Connecte-toi à ton compte candidat pour lancer la recherche. La recherche publique anonyme n’est pas activée afin de limiter les abus et les coûts.';return}
+ if(!track||!module){if(status)status.textContent='Choisis une filière et indique le module à rechercher.';return}
+ if(module.length>120){if(status)status.textContent='Le nom du module est trop long.';return}
+ if(button)button.disabled=true;
+ if(status)status.textContent='Recherche en cours dans les sources Web francophones et arabophones…';
+ if(resultsBox)resultsBox.replaceChildren();
+ try{
+  const {data,error}=await authClient.functions.invoke('doctorat-subject-search',{body:{track,track_label:labels[track]||track,module}});
+  if(error)throw error;
+  const results=Array.isArray(data?.results)?data.results:[];
+  if(!results.length){if(status)status.textContent='Aucun résultat trouvé pour cette recherche. Essaie un autre intitulé ou une autre formulation.';return}
+  if(status)status.textContent=results.length+' résultat(s) trouvé(s). '+' Les documents et leur provenance doivent être vérifiés.';
+  results.forEach(item=>{
+   const card=document.createElement('article');card.className='panel';card.style.margin='7px 0';
+   const title=document.createElement('strong');title.textContent=item.title||'Document sans titre';
+   const source=document.createElement('div');source.className='small muted';source.textContent=(item.source_type==='institutional'?'Source institutionnelle possible — à vérifier':'Source communautaire ou autre source — à vérifier')+' · '+(item.domain||'Domaine inconnu')+(item.year?' · '+item.year:'');
+   const desc=document.createElement('p');desc.className='small';desc.textContent=item.description||'Aucun extrait fourni par le moteur de recherche.';
+   const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ouvrir la source';link.style.color='var(--blue2)';link.style.fontWeight='650';
+   card.append(title,source,desc,link);resultsBox.append(card);
+  });
+ }catch(e){
+  if(status)status.textContent='La recherche est indisponible : '+(e?.message||'erreur inconnue')+'. Vérifie la configuration Supabase et la clé Brave.';
+ }finally{if(button)button.disabled=false}
+}
+
+function goHome(){clearInterval(timerId);show('home');stats()}
+document.getElementById('candidate').value=state.candidate||'';document.getElementById('candidate').addEventListener('change',e=>{state.candidate=e.target.value.trim();saveState()});stats();
+</script><script>document.addEventListener("DOMContentLoaded",function(){const b=document.getElementById("resetPasswordBtn");if(!b)return;b.addEventListener("click",function(){if(typeof window.resetPassword!=="function"){const m=document.getElementById("syncStatus");if(m)m.textContent="Erreur de chargement : la fonction de réinitialisation n’est pas disponible. Actualisez la page.";return}window.resetPassword()})});</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" onload="initAuth()" onerror="document.getElementById('authMessage').textContent='Impossible de charger Supabase. Vérifiez Internet puis actualisez la page.';document.getElementById('syncStatus').textContent='Service de compte indisponible : bibliothèque Supabase non chargée.'"></script></body></html>
