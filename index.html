@@ -567,11 +567,11 @@ async function searchDoctoralSubjects(){
   if(!results.length){if(status)status.textContent='Aucun résultat trouvé pour cette recherche. Essaie un autre intitulé ou une autre formulation.';return}
   if(status)status.textContent=results.length+' résultat(s) trouvé(s). '+' Les documents et leur provenance doivent être vérifiés.';
   results.forEach(item=>{
-   const card=document.createElement('article');card.className='panel';card.style.margin='7px 0';
+   const card=document.createElement('article');card.className='panel';card.style.cssText='display:block;position:relative;margin:10px 0;overflow:visible';
    const title=document.createElement('strong');title.textContent=item.title||'Document sans titre';
    const source=document.createElement('div');source.className='small muted';source.textContent=(item.source_type==='institutional'?'Source institutionnelle possible — à vérifier':'Source communautaire ou autre source — à vérifier')+' · '+(item.domain||'Domaine inconnu')+(item.year?' · '+item.year:'');
    const desc=document.createElement('p');desc.className='small';desc.textContent=item.description||'Aucun extrait fourni par le moteur de recherche.';
-   const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ouvrir la source';link.style.color='var(--blue2)';link.style.fontWeight='650';
+   const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ouvrir la source';link.style.cssText='display:inline-block;position:relative;z-index:2;margin-top:8px;padding:10px 14px;background:#edf2f9;border:1px solid #d7e0ef;border-radius:9px;color:var(--blue2);font-weight:700;text-decoration:underline;cursor:pointer;pointer-events:auto';
    card.append(title,source,desc,link);resultsBox.append(card);
   });
  }catch(e){
