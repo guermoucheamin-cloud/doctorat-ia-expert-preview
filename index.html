@@ -568,14 +568,14 @@ async function searchDoctoralSubjects(){
   const isRelevantDoctoralSource=item=>{
    const url=String(item.url||'');
    let host='',path='';
-   try{const parsed=new URL(url);host=parsed.hostname.toLowerCase().replace(/^www\\./,'');path=parsed.pathname.toLowerCase()}catch(_){return false}
+   try{const parsed=new URL(url);host=parsed.hostname.toLowerCase().replace(/^www\./,'');path=parsed.pathname.toLowerCase()}catch(_){return false}
    const titleDesc=(String(item.title||'')+' '+String(item.description||'')).toLowerCase();
    const pressDomain=/(journal|newspaper|presse|actualite|news|tsa-algerie|algerie360|dzairdaily|observ algerie|maghrebemergent|elwatan|liberte-algerie|echoroukonline)/i.test(host);
    if(pressDomain)return false;
    const academicDomain=/(^|[.-])(univ|universite|university|faculty|faculte|usthb|esi|ensa|enp| labo|laboratory)([.-]|$)/i.test(host)
-    ||/\\.edu(?:\\.[a-z]{2})?$|\\.ac\\.[a-z]{2}$/.test(host);
+    ||/\.edu(?:\.[a-z]{2})?$|\.ac\.[a-z]{2}$/.test(host);
    const subjectTerms=/(sujet|sujets|epreuve|epreuves|annales|concours|examen|doctorat|doctoral)/i.test(titleDesc);
-   const directDocument=/\\.pdf(?:$|[?#])/i.test(url)||/\\.(docx?|pptx?)(?:$|[?#])/i.test(url);
+   const directDocument=/\.pdf(?:$|[?#])/i.test(url)||/\.(docx?|pptx?)(?:$|[?#])/i.test(url);
    return academicDomain||(directDocument&&subjectTerms);
   };
   const filteredResults=results.filter(isRelevantDoctoralSource);
